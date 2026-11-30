@@ -70,6 +70,7 @@ function BrandProductList({
     try {
       const qp = new URLSearchParams({
         brandSlug,
+        stockStatusOrder : "1",
         page:  String(nextPage),
         limit: String(LIMIT),
         stockAssort: "1",

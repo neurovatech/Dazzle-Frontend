@@ -163,6 +163,7 @@ export default async function SubCategoriesPage({
         page: String(currentPage),
         limit: String(LIMIT),
         stockAssort: "1",
+        stockStatusOrder : "1",
         categorySlug,
         subCategorySlug,
       });
@@ -256,7 +257,7 @@ export default async function SubCategoriesPage({
   }> {
     try {
       const attrRes = await api.get<{ data: any; priceData?: any }>(
-        `/products/attributes?categorySlug=${categorySlug}&subCategorySlug=${subCategorySlug}`,
+        `/products/attributes?categorySlug=${categorySlug}&subCategorySlug=${subCategorySlug}&stockStatusOrder=1`,
         { next: { revalidate: 60 } },
       );
       return {

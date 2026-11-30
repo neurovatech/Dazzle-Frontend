@@ -186,7 +186,7 @@ export default function ProductSearches({ query, onClose }: ProductSearchesProps
     queryKey: ["search-category", selectedCategory?.slug],
     queryFn: () =>
       api.get<ProductListResponse>(
-        withStockAssort(`/products?categorySlug=${selectedCategory?.slug}&page=1&limit=50&stockAssort=1`)
+        withStockAssort(`/products?categorySlug=${selectedCategory?.slug}&page=1&limit=50&stockAssort=1&stockStatusOrder=1`)
       ),
     enabled: isCategoryMode,
     staleTime: 5 * 60 * 1000,

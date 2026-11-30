@@ -66,7 +66,7 @@ export default function ShopBrand({ brands }: Props) {
     refetchOnReconnect: false,
     queryFn: () =>
       api.get<ProductListResponse>(
-        withStockAssort(`/products?brandSlug=${activeBrandSlug}&limit=12&page=1&stockAssort=1`),
+        withStockAssort(`/products?brandSlug=${activeBrandSlug}&limit=12&page=1&stockAssort=1&stockStatusOrder=1`),
       ),
     enabled: !!activeBrandSlug,
   });

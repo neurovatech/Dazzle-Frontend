@@ -154,7 +154,7 @@ export default async function FeatureProductsPages({
 
   try {
     const res = await api.get<ShowcaseItemsResponse>(
-      withStockAssort(`/products?latest=1&page=1&limit=500&stockAssort=1`),
+      withStockAssort(`/products?latest=1&page=1&limit=500&stockAssort=1&stockStatusOrder=1`),
       { next: { revalidate: 60 } }
     );
     initialProducts    = Array.isArray(res?.data) ? res.data : [];

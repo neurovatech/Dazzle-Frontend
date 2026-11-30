@@ -208,7 +208,7 @@ export default function BrandProducts({
         if (maxPrice !== undefined) queryParams.set("maxDiscountedPrice", String(maxPrice));
 
         const res = await api.get<{ data: AttributeGroup[]; priceData?: PriceData }>(
-          `/products/attributes?${queryParams.toString()}`,
+          `/products/attributes?${queryParams.toString()}&stockStatusOrder=1`,
           { cache: "no-store" }
         );
         if (active && res) {

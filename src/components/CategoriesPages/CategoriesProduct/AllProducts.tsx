@@ -169,7 +169,7 @@ function AllProducts({
 
         for (let p = 2; p <= loadedPages; p++) {
           const res = await api.get<ProductListResponse>(
-            withStockAssort(`/products?${buildParams(p)}&stockAssort=1`)
+            withStockAssort(`/products?${buildParams(p)}&stockAssort=1&stockStatusOrder=1`)
           );
           const items = res?.data ?? [];
           accumulated = [...accumulated, ...items];
@@ -255,7 +255,7 @@ function AllProducts({
         setIsFetchingMore(true);
         try {
           const res = await api.get<ProductListResponse>(
-            withStockAssort(`/products?${buildParams(1)}&stockAssort=1`)
+            withStockAssort(`/products?${buildParams(1)}&stockAssort=1&stockStatusOrder=1`)
           );
           if (cancelled) return;
           const items = res?.data ?? [];
@@ -283,7 +283,7 @@ function AllProducts({
     setIsFetchingMore(true);
     try {
       const res = await api.get<ProductListResponse>(
-        withStockAssort(`/products?${buildParams(nextPage)}&stockAssort=1`)
+        withStockAssort(`/products?${buildParams(nextPage)}&stockAssort=1&stockStatusOrder=1`)
       );
       const newItems = res?.data ?? [];
       if (newItems.length > 0) {

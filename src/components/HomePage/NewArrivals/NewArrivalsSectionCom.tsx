@@ -89,8 +89,8 @@ async function fetchShowcase(endpoint: string): Promise<ProductCardItem[]> {
 
 export default async function NewArrivalsSectionCom() {
   const [newestProducts, popularProducts] = await Promise.all([
-    fetchShowcase(withStockAssort("/products?latest=1")),
-    fetchShowcase(withStockAssort("/products?new-arrivals-popular=1")),
+    fetchShowcase(withStockAssort("/products?latest=1&stockStatusOrder=1")),
+    fetchShowcase(withStockAssort("/products?new-arrivals-popular=1&stockStatusOrder=1")),
   ]);
 
   const tabsData = [

@@ -167,7 +167,7 @@ export default function BrandProductListClient({
         let lastTotalPages = initialTotalPages;
 
         for (let p = 2; p <= loadedPages; p++) {
-          const res = await api.get<ProductListResponse>(withStockAssort(`/products?${buildParams(p)}&stockAssort=1`));
+          const res = await api.get<ProductListResponse>(withStockAssort(`/products?${buildParams(p)}&stockAssort=1&stockStatusOrder=1`));
           const items = res?.data ?? [];
           accumulated = [...accumulated, ...items];
           lastTotalPages = res?.totalPages ?? lastTotalPages;
@@ -245,7 +245,7 @@ export default function BrandProductListClient({
       setPage(1);
       setHasMore(false);
       try {
-        const res = await api.get<ProductListResponse>(withStockAssort(`/products?${buildParams(1)}&stockAssort=1`));
+        const res = await api.get<ProductListResponse>(withStockAssort(`/products?${buildParams(1)}&stockAssort=1&stockStatusOrder=1`));
         if (cancelled) return;
         const items = res?.data ?? [];
 
@@ -316,7 +316,7 @@ export default function BrandProductListClient({
     const nextPage = page + 1;
     setIsFetchingMore(true);
     try {
-      const res = await api.get<ProductListResponse>(withStockAssort(`/products?${buildParams(nextPage)}&stockAssort=1`));
+      const res = await api.get<ProductListResponse>(withStockAssort(`/products?${buildParams(nextPage)}&stockAssort=1&stockStatusOrder=1`));
       const newItems = res?.data ?? [];
       if (newItems.length > 0) {
         setAllProducts((prev) => [...prev, ...newItems]);

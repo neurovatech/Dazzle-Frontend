@@ -199,6 +199,7 @@ export default async function CategoriesPage({
         page: String(currentPage),
         limit: String(LIMIT),
         stockAssort: "1",
+        stockStatusOrder : "1",
         categorySlug,
       });
       if (sort) queryParams.set("sort", sort);
@@ -251,7 +252,7 @@ export default async function CategoriesPage({
       const attrRes = await api.get<{
         data: AttributeGroup[];
         priceData?: any;
-      }>(`/products/attributes?categorySlug=${categorySlug}`, {
+      }>(`/products/attributes?categorySlug=${categorySlug}&stockStatusOrder=1`, {
         next: { revalidate: 60 },
       });
       return {

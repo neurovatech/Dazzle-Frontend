@@ -71,7 +71,7 @@ export default function RelatedProductSectionCom({
     queryKey: ["related-products", subCategorySlug],
     queryFn: () =>
       api.get<ProductListResponse>(
-        withStockAssort(`/products?subCategorySlug=${subCategorySlug ?? ""}&stockAssort=1`)
+        withStockAssort(`/products?subCategorySlug=${subCategorySlug ?? ""}&stockAssort=1&stockStatusOrder=1`),
       ),
     enabled: !!subCategorySlug,
     staleTime: 5 * 60 * 1000,

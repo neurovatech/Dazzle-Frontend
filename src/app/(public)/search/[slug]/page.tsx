@@ -110,6 +110,7 @@ export default async function SearchList({ params }: PageProps) {
         brandSlug: slug,
         page:      "1",
         stockAssort: "1",
+        stockStatusOrder : "1",
         limit:     String(LIMIT),
       }).toString()}`,
       { next: { revalidate: 60 } } 

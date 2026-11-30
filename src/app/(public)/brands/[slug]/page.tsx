@@ -222,6 +222,7 @@ export default async function BrandDetailsPage({
         brandSlug: slug,
         page: "1",
         stockAssort: "1",
+        stockStatusOrder : "1",
         limit: String(LIMIT),
         ...(requestedCategory ? { categorySlug: requestedCategory } : {}),
       }).toString()}`,
@@ -229,7 +230,7 @@ export default async function BrandDetailsPage({
       // page, fetch the filtered variants fresh (no per-value disk files).
       requestedCategory ? { cache: "no-store" } : { next: { revalidate: 60 } },
     ),
-    api.get<BrandAttributesResponse>(`/products/attributes?brandSlug=${slug}`, {
+    api.get<BrandAttributesResponse>(`/products/attributes?brandSlug=${slug}&stockStatusOrder=1`, {
       next: { revalidate: 60 },
     }),
   ]);
@@ -266,6 +267,7 @@ export default async function BrandDetailsPage({
           brandSlug: slug,
           page: "1",
           stockAssort: "1",
+          stockStatusOrder : "1",
           limit: String(LIMIT),
         }).toString()}`,
         { next: { revalidate: 60 } },
